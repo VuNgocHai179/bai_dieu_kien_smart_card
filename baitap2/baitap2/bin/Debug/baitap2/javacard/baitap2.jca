@@ -1,0 +1,431 @@
+// converted by version 1.3
+// on Wed Dec 02 23:19:54 ICT 2026
+
+.package baitap2 {
+	.aid 0x11:0x22:0x33:0x44:0x55;
+	.version 1.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.3;		//javacard/framework
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+	}
+
+	.applet {
+		0x11:0x22:0x33:0x44:0x55:0x0 bai1;
+		0x11:0x22:0x33:0x44:0x55:0x1 bai2;
+	}
+
+	.constantPool {
+		// 0
+		instanceFieldRef byte bai1/wrongTryCounter;
+		// 1
+		instanceFieldRef byte[] bai2/tempBuffer;
+		// 2
+		instanceFieldRef short bai2/dataLength;
+		// 3
+		staticMethodRef bai1/<init>()V;
+		// 4
+		virtualMethodRef 0.3.2([BSB)V;		// register([BSB)V
+		// 5
+		virtualMethodRef 0.3.3()Z;		// selectingApplet()Z
+		// 6
+		virtualMethodRef 0.10.1()[B;		// getBuffer()[B
+		// 7
+		staticMethodRef bai1/verifyPin(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 8
+		staticMethodRef bai1/getWrongTryCounter(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 9
+		staticMethodRef 0.7.1(S)V;		// javacard/framework/ISOException.throwIt(S)V
+		// 10
+		virtualMethodRef 0.10.6()S;		// setIncomingAndReceive()S
+		// 11
+		staticFieldRef byte[] bai1/DEFAULT_PIN;
+		// 12
+		staticMethodRef 0.16.0([BS[BSS)B;		// javacard/framework/Util.arrayCompare([BS[BSS)B
+		// 13
+		virtualMethodRef 0.10.8(SS)V;		// setOutgoingAndSend(SS)V
+		// 14
+		staticMethodRef 0.8.13(SB)[B;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+		// 15
+		staticMethodRef 0.3.0()V;		// javacard/framework/Applet.<init>()V
+		// 16
+		classRef bai1;
+		// 17
+		classRef bai2;
+		// 18
+		staticMethodRef bai2/<init>()V;
+		// 19
+		virtualMethodRef 0.3.2([BSB)V;		// register([BSB)V
+		// 20
+		virtualMethodRef 0.3.3()Z;		// selectingApplet()Z
+		// 21
+		staticMethodRef bai2/inputStudentInfo(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 22
+		staticMethodRef bai2/printAndClearInfo(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 23
+		staticMethodRef 0.16.2([BS[BSS)S;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+		// 24
+		virtualMethodRef 0.10.3(S)S;		// receiveBytes(S)S
+		// 25
+		virtualMethodRef 0.10.7()S;		// setOutgoing()S
+		// 26
+		virtualMethodRef 0.10.9(S)V;		// setOutgoingLength(S)V
+		// 27
+		virtualMethodRef 0.10.5([BSS)V;		// sendBytesLong([BSS)V
+		// 28
+		staticMethodRef 0.16.3([BSSB)S;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+	}
+
+	.class public bai1 0 extends 0.3 {		// extends javacard/framework/Applet
+
+		.fields {
+			private byte wrongTryCounter 0;		// B
+			private static final byte INS_VERIFY_PIN = 0;		// B
+			private static final byte INS_GET_COUNTER = 1;		// B
+			private static final short SW_VERIFICATION_FAILED = 25344;		// S
+			private static final byte[] DEFAULT_PIN = {1,2,3,4};		// [B
+		}
+
+		.publicMethodTable 7 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 15;		// javacard/framework/Applet.<init>()V
+					aload_0;
+					sconst_0;
+					putfield_b 0;		// byte baitap2/bai1.wrongTryCounter
+					return;
+		}
+
+		.method public static install([BSB)V 0 {
+			.stack 5;
+			.locals 0;
+
+				L0:	new 16;		// baitap2/bai1
+					dup;
+					invokespecial 3;		// baitap2/bai1.<init>()V
+					aload_0;
+					sload_1;
+					sconst_1;
+					sadd;
+					aload_0;
+					sload_1;
+					baload;
+					invokevirtual 4;		// register([BSB)V
+					return;
+		}
+
+		.method public process(Ljavacard/framework/APDU;)V 7 {
+			.stack 2;
+			.locals 1;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_0;
+					invokevirtual 5;		// selectingApplet()Z
+					ifeq L2;
+				L1:	return;
+				L2:	aload_1;
+					invokevirtual 6;		// getBuffer()[B
+					astore_2;
+				L3:	aload_2;
+					sconst_1;
+					baload;
+					stableswitch L6 0 1 L4 L5;
+				L4:	aload_0;
+					aload_1;
+					invokespecial 7;		// baitap2/bai1.verifyPin(Ljavacard/framework/APDU;)V
+					goto L7;
+				L5:	aload_0;
+					aload_1;
+					invokespecial 8;		// baitap2/bai1.getWrongTryCounter(Ljavacard/framework/APDU;)V
+					goto L7;
+				L6:	sspush 27904;
+					invokestatic 9;		// javacard/framework/ISOException.throwIt(S)V
+				L7:	return;
+		}
+
+		.method private verifyPin(Ljavacard/framework/APDU;)V {
+			.stack 5;
+			.locals 3;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_1;
+					invokevirtual 6;		// getBuffer()[B
+					astore_2;
+				L1:	aload_1;
+					invokevirtual 10;		// setIncomingAndReceive()S
+					sstore_3;
+				L2:	sconst_0;
+					sstore 4;
+				L3:	sload_3;
+					getstatic_a 11;		// reference baitap2/bai1.DEFAULT_PIN
+					arraylength;
+					if_scmpne L6;
+				L4:	aload_2;
+					sconst_5;
+					getstatic_a 11;		// reference baitap2/bai1.DEFAULT_PIN
+					sconst_0;
+					getstatic_a 11;		// reference baitap2/bai1.DEFAULT_PIN
+					arraylength;
+					invokestatic 12;		// javacard/framework/Util.arrayCompare([BS[BSS)B
+					ifne L6;
+				L5:	sconst_1;
+					sstore 4;
+				L6:	sload 4;
+					ifeq L8;
+				L7:	aload_0;
+					sconst_0;
+					putfield_b 0;		// byte baitap2/bai1.wrongTryCounter
+					goto L9;
+				L8:	aload_0;
+					dup;
+					getfield_b 0;		// byte baitap2/bai1.wrongTryCounter
+					sconst_1;
+					sadd;
+					s2b;
+					putfield_b 0;		// byte baitap2/bai1.wrongTryCounter
+					sspush 25344;
+					invokestatic 9;		// javacard/framework/ISOException.throwIt(S)V
+				L9:	return;
+		}
+
+		.method private getWrongTryCounter(Ljavacard/framework/APDU;)V {
+			.stack 3;
+			.locals 1;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_1;
+					invokevirtual 6;		// getBuffer()[B
+					astore_2;
+				L1:	aload_2;
+					sconst_0;
+					getfield_b_this 0;		// byte baitap2/bai1.wrongTryCounter
+					bastore;
+					aload_1;
+					sconst_0;
+					sconst_1;
+					invokevirtual 13;		// setOutgoingAndSend(SS)V
+					return;
+		}
+
+	}
+
+	.class public bai2 1 extends 0.3 {		// extends javacard/framework/Applet
+
+		.fields {
+			private byte[] tempBuffer 0;		// [B
+			private short dataLength 1;		// S
+			private static final byte INS_INPUT = 0;		// B
+			private static final byte INS_PRINT = 1;		// B
+			private static final short MAX_SIZE = 255;		// S
+		}
+
+		.publicMethodTable 4 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 3;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 15;		// javacard/framework/Applet.<init>()V
+					aload_0;
+					sspush 255;
+					sconst_2;
+					invokestatic 14;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 1;		// reference baitap2/bai2.tempBuffer
+					aload_0;
+					sconst_0;
+					putfield_s 2;		// short baitap2/bai2.dataLength
+					return;
+		}
+
+		.method public static install([BSB)V 0 {
+			.stack 5;
+			.locals 0;
+
+				L0:	new 17;		// baitap2/bai2
+					dup;
+					invokespecial 18;		// baitap2/bai2.<init>()V
+					aload_0;
+					sload_1;
+					sconst_1;
+					sadd;
+					aload_0;
+					sload_1;
+					baload;
+					invokevirtual 19;		// register([BSB)V
+					return;
+		}
+
+		.method public deselect()V 4 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sconst_0;
+					putfield_s 2;		// short baitap2/bai2.dataLength
+					return;
+		}
+
+		.method public process(Ljavacard/framework/APDU;)V 7 {
+			.stack 2;
+			.locals 1;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_0;
+					invokevirtual 20;		// selectingApplet()Z
+					ifeq L2;
+				L1:	return;
+				L2:	aload_1;
+					invokevirtual 6;		// getBuffer()[B
+					astore_2;
+				L3:	aload_2;
+					sconst_1;
+					baload;
+					stableswitch L6 0 1 L4 L5;
+				L4:	aload_0;
+					aload_1;
+					invokespecial 21;		// baitap2/bai2.inputStudentInfo(Ljavacard/framework/APDU;)V
+					goto L7;
+				L5:	aload_0;
+					aload_1;
+					invokespecial 22;		// baitap2/bai2.printAndClearInfo(Ljavacard/framework/APDU;)V
+					goto L7;
+				L6:	sspush 27904;
+					invokestatic 9;		// javacard/framework/ISOException.throwIt(S)V
+				L7:	return;
+		}
+
+		.method private inputStudentInfo(Ljavacard/framework/APDU;)V {
+			.stack 5;
+			.locals 4;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_1;
+					invokevirtual 6;		// getBuffer()[B
+					astore_2;
+				L1:	aload_2;
+					sconst_4;
+					baload;
+					sspush 255;
+					sand;
+					sstore_3;
+				L2:	sload_3;
+					ifeq L4;
+				L3:	sload_3;
+					sspush 255;
+					if_scmple L5;
+				L4:	sspush 26368;
+					invokestatic 9;		// javacard/framework/ISOException.throwIt(S)V
+				L5:	aload_1;
+					invokevirtual 10;		// setIncomingAndReceive()S
+					sstore 4;
+				L6:	sconst_0;
+					sstore 5;
+				L7:	goto L11;
+				L8:	sload 5;
+					sload 4;
+					sadd;
+					sspush 255;
+					if_scmple L10;
+				L9:	sspush 26368;
+					invokestatic 9;		// javacard/framework/ISOException.throwIt(S)V
+				L10:	aload_2;
+					sconst_5;
+					getfield_a_this 1;		// reference baitap2/bai2.tempBuffer
+					sload 5;
+					sload 4;
+					invokestatic 23;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+					pop;
+					sload 5;
+					sload 4;
+					sadd;
+					sstore 5;
+					aload_1;
+					sconst_5;
+					invokevirtual 24;		// receiveBytes(S)S
+					sstore 4;
+				L11:	sload 4;
+					ifgt L8;
+				L12:	aload_0;
+					sload 5;
+					putfield_s 2;		// short baitap2/bai2.dataLength
+					return;
+		}
+
+		.method private printAndClearInfo(Ljavacard/framework/APDU;)V {
+			.stack 4;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	getfield_s_this 2;		// short baitap2/bai2.dataLength
+					ifne L2;
+				L1:	sspush 27013;
+					invokestatic 9;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	aload_1;
+					invokevirtual 25;		// setOutgoing()S
+					pop;
+					aload_1;
+					getfield_s_this 2;		// short baitap2/bai2.dataLength
+					invokevirtual 26;		// setOutgoingLength(S)V
+					aload_1;
+					getfield_a_this 1;		// reference baitap2/bai2.tempBuffer
+					sconst_0;
+					getfield_s_this 2;		// short baitap2/bai2.dataLength
+					invokevirtual 27;		// sendBytesLong([BSS)V
+					getfield_a_this 1;		// reference baitap2/bai2.tempBuffer
+					sconst_0;
+					sspush 255;
+					sconst_0;
+					invokestatic 28;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					pop;
+					aload_0;
+					sconst_0;
+					putfield_s 2;		// short baitap2/bai2.dataLength
+					return;
+		}
+
+	}
+
+}

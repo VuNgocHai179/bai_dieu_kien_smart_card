@@ -1,0 +1,14 @@
+<JavaCardConfiguration name="baithuchanh4">
+    <Config activeconfig="Debug">
+        <ConfigItem name="Debug" chipPack="JAVACOS">
+            <InstallConfig>
+                <PKG project_name="baithuchanh4" pkg_name="baithuchanh4" aid="11 22 33 44 55" major="1" minor="0">
+                    <APPLET aid="11 22 33 44 55 00" authority="" instanceaid="" parameter="" privileges="" index="-9504" name="Applet1" />
+                    <APPLET aid="11 22 33 44 55 01" authority="" instanceaid="" parameter="" privileges="" index="10664" name="Applet2" />
+                    <APPLET aid="11 22 33 44 55 02" authority="" instanceaid="" parameter="" privileges="" index="-25104" name="Applet3" />
+                </PKG>
+            </InstallConfig>
+            <ScriptConfig before_build="" after_build="" />
+        </ConfigItem>
+    </Config>
+</JavaCardConfiguration>

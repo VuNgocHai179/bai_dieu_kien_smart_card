@@ -1,0 +1,16 @@
+<JavaCardConfiguration name="baitap1">
+    <Config activeconfig="Debug">
+        <ConfigItem name="Debug" chipPack="JAVACOS">
+            <InstallConfig>
+                <PKG project_name="baitap1" pkg_name="baitap1" aid="11 22 33 44 55" major="1" minor="0">
+                    <APPLET aid="11 22 33 44 55 00" authority="" instanceaid="" parameter="" privileges="" index="-19792" name="maytinhbotui" />
+                    <APPLET aid="11 22 33 44 55 01" authority="" instanceaid="" parameter="" privileges="" index="-21952" name="Bai1" />
+                    <APPLET aid="11 22 33 44 55 02" authority="" instanceaid="" parameter="" privileges="" index="-2064" name="Bai2" />
+                    <APPLET aid="11 22 33 44 55 03" authority="" instanceaid="" parameter="" privileges="" index="-11064" name="Bai3" />
+                    <APPLET aid="11 22 33 44 55 04" authority="" instanceaid="" parameter="" privileges="" index="-8064" name="Bai4" />
+                </PKG>
+            </InstallConfig>
+            <ScriptConfig before_build="" after_build="" />
+        </ConfigItem>
+    </Config>
+</JavaCardConfiguration>

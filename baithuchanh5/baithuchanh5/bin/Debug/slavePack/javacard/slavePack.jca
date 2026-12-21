@@ -1,0 +1,336 @@
+// converted by version 1.3
+// on Sun Dec 20 16:00:25 ICT 2026
+
+.package slavePack {
+	.aid 0x11:0x22:0x33:0x44:0x55:0x5:0x1;
+	.version 1.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.3;		//javacard/framework
+		0x11:0x22:0x33:0x44:0x55:0x5:0x0 1.0;		//masterPack
+	}
+
+	.applet {
+		0x11:0x22:0x33:0x44:0x55:0x5:0x1:0x1 slavePack;
+		0x11:0x22:0x33:0x44:0x55:0x5:0x1:0x2 slaveApp1;
+	}
+
+	.constantPool {
+		// 0
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 1
+		staticMethodRef 1.3.0()V;		// javacard/framework/Applet.<init>()V
+		// 2
+		classRef slaveApp1;
+		// 3
+		staticMethodRef slaveApp1/<init>()V;
+		// 4
+		virtualMethodRef 1.3.2([BSB)V;		// register([BSB)V
+		// 5
+		virtualMethodRef 1.3.3()Z;		// selectingApplet()Z
+		// 6
+		virtualMethodRef 1.10.1()[B;		// getBuffer()[B
+		// 7
+		virtualMethodRef 1.10.6()S;		// setIncomingAndReceive()S
+		// 8
+		staticFieldRef byte[] slaveApp1/serverAID;
+		// 9
+		staticMethodRef 1.8.11([BSB)Ljavacard/framework/AID;;		// javacard/framework/JCSystem.lookupAID([BSB)Ljavacard/framework/AID;
+			.descriptor	Ljavacard/framework/AID;	1.6;
+
+		// 10
+		staticMethodRef 1.8.4(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;		// javacard/framework/JCSystem.getAppletShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;
+			.descriptor	Ljavacard/framework/AID;	1.6;
+			.descriptor	Ljavacard/framework/Shareable;	1.2;
+
+		// 11
+		classRef 2.0;		// masterPack/masterInterface
+		// 12
+		staticFieldRef byte sinhVien/diemToan;
+		// 13
+		staticFieldRef byte sinhVien/diemVan;
+		// 14
+		staticFieldRef byte sinhVien/diemTB;
+		// 15
+		virtualMethodRef 1.10.8(SS)V;		// setOutgoingAndSend(SS)V
+		// 16
+		staticMethodRef 1.7.1(S)V;		// javacard/framework/ISOException.throwIt(S)V
+		// 17
+		classRef slavePack;
+		// 18
+		staticMethodRef slavePack/<init>()V;
+		// 19
+		virtualMethodRef 1.3.2([BSB)V;		// register([BSB)V
+		// 20
+		virtualMethodRef 1.3.3()Z;		// selectingApplet()Z
+		// 21
+		staticFieldRef byte[] slavePack/serverAID;
+		// 22
+		staticMethodRef 1.16.1([BS[BSS)S;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+	}
+
+	.class public sinhVien 0 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			public static byte diemToan 0;		// B
+			public static byte diemVan 1;		// B
+			public static byte diemTB 2;		// B
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 0;		// java/lang/Object.<init>()V
+					return;
+		}
+
+	}
+
+	.class public slaveApp1 1 extends 1.3 {		// extends javacard/framework/Applet
+
+		.fields {
+			private sinhVien sv1 0;		// LslavePack/sinhVien;
+			static final byte[] serverAID = {17,34,51,68,85,5,0,0};		// [B
+		}
+
+		.publicMethodTable 7 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 1;		// javacard/framework/Applet.<init>()V
+					return;
+		}
+
+		.method public static install([BSB)V 0 {
+			.stack 5;
+			.locals 0;
+
+				L0:	new 2;		// slavePack/slaveApp1
+					dup;
+					invokespecial 3;		// slavePack/slaveApp1.<init>()V
+					aload_0;
+					sload_1;
+					sconst_1;
+					sadd;
+					aload_0;
+					sload_1;
+					baload;
+					invokevirtual 4;		// register([BSB)V
+					return;
+		}
+
+		.method public process(Ljavacard/framework/APDU;)V 7 {
+			.stack 3;
+			.locals 3;
+
+			.descriptor	Ljavacard/framework/APDU;	1.10;
+
+				L0:	aload_0;
+					invokevirtual 5;		// selectingApplet()Z
+					ifeq L2;
+				L1:	return;
+				L2:	aload_1;
+					invokevirtual 6;		// getBuffer()[B
+					astore_2;
+				L3:	aload_1;
+					invokevirtual 7;		// setIncomingAndReceive()S
+					pop;
+					aload_2;
+					sconst_1;
+					baload;
+					stableswitch L7 0 0 L4;
+				L4:	getstatic_a 8;		// reference slavePack/slaveApp1.serverAID
+					sconst_0;
+					getstatic_a 8;		// reference slavePack/slaveApp1.serverAID
+					arraylength;
+					s2b;
+					invokestatic 9;		// javacard/framework/JCSystem.lookupAID([BSB)Ljavacard/framework/AID;
+					astore_3;
+				L5:	aload_3;
+					sconst_0;
+					invokestatic 10;		// javacard/framework/JCSystem.getAppletShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;
+					checkcast 0 11;		// T_CLASSORINTERFACE masterPack/masterInterface
+					astore 4;
+				L6:	bspush 8;
+					putstatic_b 12;		// byte slavePack/sinhVien.diemToan
+					bspush 9;
+					putstatic_b 13;		// byte slavePack/sinhVien.diemVan
+					aload 4;
+					getstatic_b 12;		// byte slavePack/sinhVien.diemToan
+					getstatic_b 13;		// byte slavePack/sinhVien.diemVan
+					invokeinterface 3 11 1;		// masterPack/masterInterface
+					putstatic_b 14;		// byte slavePack/sinhVien.diemTB
+					aload_2;
+					sconst_0;
+					getstatic_b 14;		// byte slavePack/sinhVien.diemTB
+					bastore;
+					aload_1;
+					sconst_0;
+					sconst_1;
+					invokevirtual 15;		// setOutgoingAndSend(SS)V
+					goto L8;
+				L7:	sspush 27904;
+					invokestatic 16;		// javacard/framework/ISOException.throwIt(S)V
+				L8:	return;
+		}
+
+	}
+
+	.class public slavePack 2 extends 1.3 {		// extends javacard/framework/Applet
+
+		.fields {
+			static final byte[] serverAID = {17,34,51,68,85,5,0,0};		// [B
+		}
+
+		.publicMethodTable 7 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 1;		// javacard/framework/Applet.<init>()V
+					return;
+		}
+
+		.method public static install([BSB)V 1 {
+			.stack 5;
+			.locals 0;
+
+				L0:	new 17;		// slavePack/slavePack
+					dup;
+					invokespecial 18;		// slavePack/slavePack.<init>()V
+					aload_0;
+					sload_1;
+					sconst_1;
+					sadd;
+					aload_0;
+					sload_1;
+					baload;
+					invokevirtual 19;		// register([BSB)V
+					return;
+		}
+
+		.method public process(Ljavacard/framework/APDU;)V 7 {
+			.stack 5;
+			.locals 9;
+
+			.descriptor	Ljavacard/framework/APDU;	1.10;
+
+				L0:	aload_0;
+					invokevirtual 20;		// selectingApplet()Z
+					ifeq L2;
+				L1:	return;
+				L2:	aload_1;
+					invokevirtual 6;		// getBuffer()[B
+					astore_2;
+				L3:	aload_1;
+					invokevirtual 7;		// setIncomingAndReceive()S
+					pop;
+					getstatic_a 21;		// reference slavePack/slavePack.serverAID
+					sconst_0;
+					getstatic_a 21;		// reference slavePack/slavePack.serverAID
+					arraylength;
+					s2b;
+					invokestatic 9;		// javacard/framework/JCSystem.lookupAID([BSB)Ljavacard/framework/AID;
+					astore_3;
+				L4:	aload_3;
+					sconst_0;
+					invokestatic 10;		// javacard/framework/JCSystem.getAppletShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;
+					checkcast 0 11;		// T_CLASSORINTERFACE masterPack/masterInterface
+					astore 4;
+				L5:	aload_2;
+					sconst_1;
+					baload;
+					stableswitch L15 0 2 L6 L8 L12;
+				L6:	aload 4;
+					aload_2;
+					invokeinterface 2 11 0;		// masterPack/masterInterface
+					sstore 5;
+				L7:	aload_1;
+					sconst_0;
+					sload 5;
+					invokevirtual 15;		// setOutgoingAndSend(SS)V
+					goto L16;
+				L8:	bspush 8;
+					sstore 6;
+				L9:	bspush 9;
+					sstore 7;
+				L10:	aload 4;
+					sload 6;
+					sload 7;
+					invokeinterface 3 11 1;		// masterPack/masterInterface
+					sstore 8;
+				L11:	aload_2;
+					sconst_0;
+					sload 8;
+					bastore;
+					aload_1;
+					sconst_0;
+					sconst_1;
+					invokevirtual 15;		// setOutgoingAndSend(SS)V
+					goto L16;
+				L12:	sconst_5;
+					newarray 11;
+					astore 9;
+				L13:	aload 4;
+					aload 9;
+					invokeinterface 2 11 0;		// masterPack/masterInterface
+					sstore 10;
+				L14:	aload 9;
+					sconst_0;
+					aload_2;
+					sconst_0;
+					sload 10;
+					invokestatic 22;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					aload_1;
+					sconst_0;
+					sload 10;
+					invokevirtual 15;		// setOutgoingAndSend(SS)V
+					goto L16;
+				L15:	sspush 27904;
+					invokestatic 16;		// javacard/framework/ISOException.throwIt(S)V
+				L16:	return;
+		}
+
+	}
+
+}

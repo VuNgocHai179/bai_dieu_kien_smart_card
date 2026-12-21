@@ -1,0 +1,11 @@
+<JavaCardSolution name="baithuchanh4">
+    <JavaCardProjects>
+        <JavaCardProject path="baithuchanh4/baithuchanh4.jcproj" />
+    </JavaCardProjects>
+    <Build>
+        <BuildDependon />
+    </Build>
+    <Platform>
+        <ChipPack Name="JAVACOS" />
+    </Platform>
+</JavaCardSolution>

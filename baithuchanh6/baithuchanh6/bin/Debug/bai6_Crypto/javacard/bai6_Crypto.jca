@@ -1,0 +1,1131 @@
+// converted by version 1.3
+// on Sat Dec 19 14:17:27 ICT 2026
+
+.package bai6_Crypto {
+	.aid 0x11:0x22:0x33:0x44:0x55:0x6;
+	.version 1.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.3;		//javacard/framework
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x2 1.3;		//javacard/security
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x62:0x2:0x1 1.3;		//javacardx/crypto
+	}
+
+	.applet {
+		0x11:0x22:0x33:0x44:0x55:0x6:0x1 Applet1;
+		0x11:0x22:0x33:0x44:0x55:0x6:0x2 Applet2;
+		0x11:0x22:0x33:0x44:0x55:0x6:0x3 Applet3_RSA;
+		0x11:0x22:0x33:0x44:0x55:0x6:0x4 Applet4_Cipher;
+		0x11:0x22:0x33:0x44:0x55:0x6:0x5 Applet5_Random;
+	}
+
+	.constantPool {
+		// 0
+		instanceFieldRef 1.11 Applet1/sha;
+		// 1
+		instanceFieldRef byte[] Applet1/m1;
+		// 2
+		instanceFieldRef byte[] Applet1/m2;
+		// 3
+		instanceFieldRef byte[] Applet1/m3;
+		// 4
+		instanceFieldRef 1.26 Applet2/sha;
+		// 5
+		instanceFieldRef byte[] Applet2/m1;
+		// 6
+		instanceFieldRef byte[] Applet2/m2;
+		// 7
+		instanceFieldRef byte[] Applet2/m3;
+		// 8
+		instanceFieldRef byte[] Applet3_RSA/s1;
+		// 9
+		instanceFieldRef byte[] Applet3_RSA/s2;
+		// 10
+		instanceFieldRef byte[] Applet3_RSA/s3;
+		// 11
+		instanceFieldRef short Applet3_RSA/sigLen;
+		// 12
+		instanceFieldRef byte[] Applet3_RSA/sig_buffer;
+		// 13
+		instanceFieldRef 1.15 Applet3_RSA/rsaSig;
+		// 14
+		instanceFieldRef 1.8 Applet3_RSA/rsaPrivKey;
+		// 15
+		instanceFieldRef 1.9 Applet3_RSA/rsaPubKey;
+		// 16
+		instanceFieldRef short Applet4_Cipher/keyLen;
+		// 17
+		instanceFieldRef byte[] Applet4_Cipher/in;
+		// 18
+		instanceFieldRef byte[] Applet4_Cipher/enc_buffer;
+		// 19
+		instanceFieldRef byte[] Applet4_Cipher/dec_buffer;
+		// 20
+		instanceFieldRef byte[] Applet4_Cipher/keyData;
+		// 21
+		instanceFieldRef 3.1 Applet4_Cipher/cipher;
+		// 22
+		instanceFieldRef 1.20 Applet4_Cipher/aesKey;
+		// 23
+		instanceFieldRef byte[] Applet5_Random/seed;
+		// 24
+		instanceFieldRef 1.14 Applet5_Random/ranData;
+		// 25
+		virtualMethodRef 1.26.5([BSS)V;		// update([BSS)V
+		// 26
+		virtualMethodRef 1.26.1([BSS[BS)S;		// doFinal([BSS[BS)S
+		// 27
+		virtualMethodRef 0.3.2([BSB)V;		// register([BSB)V
+		// 28
+		virtualMethodRef 0.3.3()Z;		// selectingApplet()Z
+		// 29
+		virtualMethodRef 0.10.1()[B;		// getBuffer()[B
+		// 30
+		virtualMethodRef 0.10.6()S;		// setIncomingAndReceive()S
+		// 31
+		virtualMethodRef 1.11.5([BSS)V;		// update([BSS)V
+		// 32
+		staticMethodRef 1.15.0(BZ)Ljavacard/security/Signature;;		// javacard/security/Signature.getInstance(BZ)Ljavacard/security/Signature;
+			.descriptor	Ljavacard/security/Signature;	1.15;
+
+		// 33
+		virtualMethodRef 1.11.1([BSS[BS)S;		// doFinal([BSS[BS)S
+		// 34
+		staticMethodRef 1.13.0(BSZ)Ljavacard/security/Key;;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+		// 35
+		classRef 1.8;		// javacard/security/RSAPrivateKey
+		// 36
+		virtualMethodRef 0.10.8(SS)V;		// setOutgoingAndSend(SS)V
+		// 37
+		classRef 1.9;		// javacard/security/RSAPublicKey
+		// 38
+		staticMethodRef 0.7.1(S)V;		// javacard/framework/ISOException.throwIt(S)V
+		// 39
+		classRef 1.16;		// javacard/security/KeyPair
+		// 40
+		staticMethodRef 1.16.0(BS)V;		// javacard/security/KeyPair.<init>(BS)V
+		// 41
+		virtualMethodRef 1.16.1()V;		// genKeyPair()V
+		// 42
+		virtualMethodRef 1.16.2()Ljavacard/security/PrivateKey;;		// getPrivate()Ljavacard/security/PrivateKey;
+			.descriptor	Ljavacard/security/PrivateKey;	1.2;
+
+		// 43
+		virtualMethodRef 1.16.3()Ljavacard/security/PublicKey;;		// getPublic()Ljavacard/security/PublicKey;
+			.descriptor	Ljavacard/security/PublicKey;	1.3;
+
+		// 44
+		classRef Applet3_RSA;
+		// 45
+		staticMethodRef Applet3_RSA/<init>()V;
+		// 46
+		virtualMethodRef 0.3.2([BSB)V;		// register([BSB)V
+		// 47
+		virtualMethodRef 0.3.3()Z;		// selectingApplet()Z
+		// 48
+		staticMethodRef Applet3_RSA/rsaSign(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 49
+		staticMethodRef Applet3_RSA/rsaVerify(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 50
+		virtualMethodRef 1.15.3(Ljavacard/security/Key;B)V;		// init(Ljavacard/security/Key;B)V
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+		// 51
+		virtualMethodRef 1.15.6([BSS)V;		// update([BSS)V
+		// 52
+		virtualMethodRef 1.15.5([BSS[BS)S;		// sign([BSS[BS)S
+		// 53
+		virtualMethodRef 0.10.7()S;		// setOutgoing()S
+		// 54
+		virtualMethodRef 0.10.9(S)V;		// setOutgoingLength(S)V
+		// 55
+		virtualMethodRef 0.10.5([BSS)V;		// sendBytesLong([BSS)V
+		// 56
+		virtualMethodRef 1.15.7([BSS[BSS)Z;		// verify([BSS[BSS)Z
+		// 57
+		staticMethodRef 1.11.2(BZ)Ljavacard/security/InitializedMessageDigest;;		// javacard/security/MessageDigest.getInitializedMessageDigestInstance(BZ)Ljavacard/security/InitializedMessageDigest;
+			.descriptor	Ljavacard/security/InitializedMessageDigest;	1.26;
+
+		// 58
+		staticMethodRef 0.3.0()V;		// javacard/framework/Applet.<init>()V
+		// 59
+		staticMethodRef 1.11.0(BZ)Ljavacard/security/MessageDigest;;		// javacard/security/MessageDigest.getInstance(BZ)Ljavacard/security/MessageDigest;
+			.descriptor	Ljavacard/security/MessageDigest;	1.11;
+
+		// 60
+		classRef Applet1;
+		// 61
+		staticMethodRef Applet1/<init>()V;
+		// 62
+		staticMethodRef 3.1.0(BZ)Ljavacardx/crypto/Cipher;;		// javacardx/crypto/Cipher.getInstance(BZ)Ljavacardx/crypto/Cipher;
+			.descriptor	Ljavacardx/crypto/Cipher;	3.1;
+
+		// 63
+		classRef Applet2;
+		// 64
+		classRef 1.20;		// javacard/security/AESKey
+		// 65
+		staticMethodRef Applet2/<init>()V;
+		// 66
+		classRef Applet4_Cipher;
+		// 67
+		staticMethodRef Applet4_Cipher/<init>()V;
+		// 68
+		virtualMethodRef 0.3.2([BSB)V;		// register([BSB)V
+		// 69
+		virtualMethodRef 0.3.3()Z;		// selectingApplet()Z
+		// 70
+		staticMethodRef Applet4_Cipher/encrypt(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 71
+		staticMethodRef Applet4_Cipher/decrypt(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 72
+		virtualMethodRef 3.1.3(Ljavacard/security/Key;B)V;		// init(Ljavacard/security/Key;B)V
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+		// 73
+		virtualMethodRef 3.1.1([BSS[BS)S;		// doFinal([BSS[BS)S
+		// 74
+		staticMethodRef 0.16.1([BS[BSS)S;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+		// 75
+		classRef Applet5_Random;
+		// 76
+		staticMethodRef Applet5_Random/<init>()V;
+		// 77
+		virtualMethodRef 0.3.2([BSB)V;		// register([BSB)V
+		// 78
+		virtualMethodRef 0.3.3()Z;		// selectingApplet()Z
+		// 79
+		virtualMethodRef 0.3.2([BSB)V;		// register([BSB)V
+		// 80
+		staticMethodRef 1.14.0(B)Ljavacard/security/RandomData;;		// javacard/security/RandomData.getInstance(B)Ljavacard/security/RandomData;
+			.descriptor	Ljavacard/security/RandomData;	1.14;
+
+		// 81
+		virtualMethodRef 0.3.3()Z;		// selectingApplet()Z
+		// 82
+		virtualMethodRef 1.14.2([BSS)V;		// setSeed([BSS)V
+		// 83
+		virtualMethodRef 1.14.1([BSS)V;		// generateData([BSS)V
+	}
+
+	.class public Applet1 0 extends 0.3 {		// extends javacard/framework/Applet
+
+		.fields {
+			private 1.11 sha 0;		// Ljavacard/security/MessageDigest;
+			private byte[] m1 1;		// [B
+			private byte[] m2 2;		// [B
+			private byte[] m3 3;		// [B
+		}
+
+		.publicMethodTable 7 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 5;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 58;		// javacard/framework/Applet.<init>()V
+					aload_0;
+					sconst_1;
+					sconst_0;
+					invokestatic 59;		// javacard/security/MessageDigest.getInstance(BZ)Ljavacard/security/MessageDigest;
+					putfield_a 0;		// reference bai6_Crypto/Applet1.sha
+					aload_0;
+					sconst_2;
+					newarray 11;
+					dup;
+					sconst_0;
+					sconst_1;
+					bastore;
+					dup;
+					sconst_1;
+					sconst_2;
+					bastore;
+					putfield_a 1;		// reference bai6_Crypto/Applet1.m1
+					aload_0;
+					sconst_3;
+					newarray 11;
+					dup;
+					sconst_0;
+					sconst_3;
+					bastore;
+					dup;
+					sconst_1;
+					sconst_4;
+					bastore;
+					dup;
+					sconst_2;
+					sconst_5;
+					bastore;
+					putfield_a 2;		// reference bai6_Crypto/Applet1.m2
+					aload_0;
+					sconst_2;
+					newarray 11;
+					dup;
+					sconst_0;
+					bspush 6;
+					bastore;
+					dup;
+					sconst_1;
+					bspush 7;
+					bastore;
+					putfield_a 3;		// reference bai6_Crypto/Applet1.m3
+					return;
+		}
+
+		.method public static install([BSB)V 0 {
+			.stack 5;
+			.locals 0;
+
+				L0:	new 60;		// bai6_Crypto/Applet1
+					dup;
+					invokespecial 61;		// bai6_Crypto/Applet1.<init>()V
+					aload_0;
+					sload_1;
+					sconst_1;
+					sadd;
+					aload_0;
+					sload_1;
+					baload;
+					invokevirtual 27;		// register([BSB)V
+					return;
+		}
+
+		.method public process(Ljavacard/framework/APDU;)V 7 {
+			.stack 6;
+			.locals 2;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_0;
+					invokevirtual 28;		// selectingApplet()Z
+					ifeq L2;
+				L1:	return;
+				L2:	aload_1;
+					invokevirtual 29;		// getBuffer()[B
+					astore_2;
+				L3:	aload_1;
+					invokevirtual 30;		// setIncomingAndReceive()S
+					pop;
+					aload_2;
+					sconst_1;
+					baload;
+					stableswitch L6 0 0 L4;
+				L4:	getfield_a_this 0;		// reference bai6_Crypto/Applet1.sha
+					getfield_a_this 1;		// reference bai6_Crypto/Applet1.m1
+					sconst_0;
+					getfield_a_this 1;		// reference bai6_Crypto/Applet1.m1
+					arraylength;
+					invokevirtual 31;		// update([BSS)V
+					getfield_a_this 0;		// reference bai6_Crypto/Applet1.sha
+					getfield_a_this 2;		// reference bai6_Crypto/Applet1.m2
+					sconst_0;
+					getfield_a_this 2;		// reference bai6_Crypto/Applet1.m2
+					arraylength;
+					invokevirtual 31;		// update([BSS)V
+					getfield_a_this 0;		// reference bai6_Crypto/Applet1.sha
+					getfield_a_this 3;		// reference bai6_Crypto/Applet1.m3
+					sconst_0;
+					getfield_a_this 3;		// reference bai6_Crypto/Applet1.m3
+					arraylength;
+					aload_2;
+					sconst_0;
+					invokevirtual 33;		// doFinal([BSS[BS)S
+					sstore_3;
+				L5:	aload_1;
+					sconst_0;
+					sload_3;
+					invokevirtual 36;		// setOutgoingAndSend(SS)V
+					goto L7;
+				L6:	sspush 27904;
+					invokestatic 38;		// javacard/framework/ISOException.throwIt(S)V
+				L7:	return;
+		}
+
+	}
+
+	.class public Applet2 1 extends 0.3 {		// extends javacard/framework/Applet
+
+		.fields {
+			private 1.26 sha 0;		// Ljavacard/security/InitializedMessageDigest;
+			private byte[] m1 1;		// [B
+			private byte[] m2 2;		// [B
+			private byte[] m3 3;		// [B
+		}
+
+		.publicMethodTable 7 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 5;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 58;		// javacard/framework/Applet.<init>()V
+					aload_0;
+					sconst_1;
+					sconst_0;
+					invokestatic 57;		// javacard/security/MessageDigest.getInitializedMessageDigestInstance(BZ)Ljavacard/security/InitializedMessageDigest;
+					putfield_a 4;		// reference bai6_Crypto/Applet2.sha
+					aload_0;
+					sconst_2;
+					newarray 11;
+					dup;
+					sconst_0;
+					sconst_1;
+					bastore;
+					dup;
+					sconst_1;
+					sconst_2;
+					bastore;
+					putfield_a 5;		// reference bai6_Crypto/Applet2.m1
+					aload_0;
+					sconst_3;
+					newarray 11;
+					dup;
+					sconst_0;
+					sconst_3;
+					bastore;
+					dup;
+					sconst_1;
+					sconst_4;
+					bastore;
+					dup;
+					sconst_2;
+					sconst_5;
+					bastore;
+					putfield_a 6;		// reference bai6_Crypto/Applet2.m2
+					aload_0;
+					sconst_2;
+					newarray 11;
+					dup;
+					sconst_0;
+					bspush 6;
+					bastore;
+					dup;
+					sconst_1;
+					bspush 7;
+					bastore;
+					putfield_a 7;		// reference bai6_Crypto/Applet2.m3
+					return;
+		}
+
+		.method public static install([BSB)V 0 {
+			.stack 5;
+			.locals 0;
+
+				L0:	new 63;		// bai6_Crypto/Applet2
+					dup;
+					invokespecial 65;		// bai6_Crypto/Applet2.<init>()V
+					aload_0;
+					sload_1;
+					sconst_1;
+					sadd;
+					aload_0;
+					sload_1;
+					baload;
+					invokevirtual 79;		// register([BSB)V
+					return;
+		}
+
+		.method public process(Ljavacard/framework/APDU;)V 7 {
+			.stack 6;
+			.locals 2;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_0;
+					invokevirtual 81;		// selectingApplet()Z
+					ifeq L2;
+				L1:	return;
+				L2:	aload_1;
+					invokevirtual 29;		// getBuffer()[B
+					astore_2;
+				L3:	aload_1;
+					invokevirtual 30;		// setIncomingAndReceive()S
+					pop;
+					aload_2;
+					sconst_1;
+					baload;
+					stableswitch L6 0 0 L4;
+				L4:	getfield_a_this 4;		// reference bai6_Crypto/Applet2.sha
+					getfield_a_this 5;		// reference bai6_Crypto/Applet2.m1
+					sconst_0;
+					getfield_a_this 5;		// reference bai6_Crypto/Applet2.m1
+					arraylength;
+					invokevirtual 25;		// update([BSS)V
+					getfield_a_this 4;		// reference bai6_Crypto/Applet2.sha
+					getfield_a_this 6;		// reference bai6_Crypto/Applet2.m2
+					sconst_0;
+					getfield_a_this 6;		// reference bai6_Crypto/Applet2.m2
+					arraylength;
+					invokevirtual 25;		// update([BSS)V
+					getfield_a_this 4;		// reference bai6_Crypto/Applet2.sha
+					getfield_a_this 7;		// reference bai6_Crypto/Applet2.m3
+					sconst_0;
+					getfield_a_this 7;		// reference bai6_Crypto/Applet2.m3
+					arraylength;
+					aload_2;
+					sconst_0;
+					invokevirtual 26;		// doFinal([BSS[BS)S
+					sstore_3;
+				L5:	aload_1;
+					sconst_0;
+					sload_3;
+					invokevirtual 36;		// setOutgoingAndSend(SS)V
+					goto L7;
+				L6:	sspush 27904;
+					invokestatic 38;		// javacard/framework/ISOException.throwIt(S)V
+				L7:	return;
+		}
+
+	}
+
+	.class public Applet3_RSA 2 extends 0.3 {		// extends javacard/framework/Applet
+
+		.fields {
+			private 1.8 rsaPrivKey 0;		// Ljavacard/security/RSAPrivateKey;
+			private 1.9 rsaPubKey 1;		// Ljavacard/security/RSAPublicKey;
+			private 1.15 rsaSig 2;		// Ljavacard/security/Signature;
+			private byte[] s1 3;		// [B
+			private byte[] s2 4;		// [B
+			private byte[] s3 5;		// [B
+			private byte[] sig_buffer 6;		// [B
+			private short sigLen 7;		// S
+			private static final byte INS_SIGN = 0;		// B
+			private static final byte INS_VERIFY = 1;		// B
+		}
+
+		.publicMethodTable 7 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 5;
+			.locals 1;
+
+				L0:	aload_0;
+					invokespecial 58;		// javacard/framework/Applet.<init>()V
+					aload_0;
+					sconst_3;
+					newarray 11;
+					dup;
+					sconst_0;
+					sconst_1;
+					bastore;
+					dup;
+					sconst_1;
+					sconst_2;
+					bastore;
+					dup;
+					sconst_2;
+					sconst_3;
+					bastore;
+					putfield_a 8;		// reference bai6_Crypto/Applet3_RSA.s1
+					aload_0;
+					sconst_2;
+					newarray 11;
+					dup;
+					sconst_0;
+					sconst_4;
+					bastore;
+					dup;
+					sconst_1;
+					sconst_5;
+					bastore;
+					putfield_a 9;		// reference bai6_Crypto/Applet3_RSA.s2
+					aload_0;
+					sconst_3;
+					newarray 11;
+					dup;
+					sconst_0;
+					bspush 6;
+					bastore;
+					dup;
+					sconst_1;
+					bspush 7;
+					bastore;
+					dup;
+					sconst_2;
+					bspush 8;
+					bastore;
+					putfield_a 10;		// reference bai6_Crypto/Applet3_RSA.s3
+					aload_0;
+					sspush 128;
+					putfield_s 11;		// short bai6_Crypto/Applet3_RSA.sigLen
+					aload_0;
+					getfield_s_this 11;		// short bai6_Crypto/Applet3_RSA.sigLen
+					newarray 11;
+					putfield_a 12;		// reference bai6_Crypto/Applet3_RSA.sig_buffer
+					aload_0;
+					bspush 10;
+					sconst_0;
+					invokestatic 32;		// javacard/security/Signature.getInstance(BZ)Ljavacard/security/Signature;
+					putfield_a 13;		// reference bai6_Crypto/Applet3_RSA.rsaSig
+					aload_0;
+					sconst_5;
+					bspush 8;
+					getfield_s_this 11;		// short bai6_Crypto/Applet3_RSA.sigLen
+					smul;
+					sconst_0;
+					invokestatic 34;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
+					checkcast 0 35;		// T_CLASSORINTERFACE javacard/security/RSAPrivateKey
+					putfield_a 14;		// reference bai6_Crypto/Applet3_RSA.rsaPrivKey
+					aload_0;
+					sconst_4;
+					bspush 8;
+					getfield_s_this 11;		// short bai6_Crypto/Applet3_RSA.sigLen
+					smul;
+					sconst_0;
+					invokestatic 34;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
+					checkcast 0 37;		// T_CLASSORINTERFACE javacard/security/RSAPublicKey
+					putfield_a 15;		// reference bai6_Crypto/Applet3_RSA.rsaPubKey
+					new 39;		// javacard/security/KeyPair
+					dup;
+					sconst_1;
+					bspush 8;
+					getfield_s_this 11;		// short bai6_Crypto/Applet3_RSA.sigLen
+					smul;
+					invokespecial 40;		// javacard/security/KeyPair.<init>(BS)V
+					astore_1;
+				L1:	aload_1;
+					invokevirtual 41;		// genKeyPair()V
+					aload_0;
+					aload_1;
+					invokevirtual 42;		// getPrivate()Ljavacard/security/PrivateKey;
+					checkcast 0 35;		// T_CLASSORINTERFACE javacard/security/RSAPrivateKey
+					putfield_a 14;		// reference bai6_Crypto/Applet3_RSA.rsaPrivKey
+					aload_0;
+					aload_1;
+					invokevirtual 43;		// getPublic()Ljavacard/security/PublicKey;
+					checkcast 0 37;		// T_CLASSORINTERFACE javacard/security/RSAPublicKey
+					putfield_a 15;		// reference bai6_Crypto/Applet3_RSA.rsaPubKey
+					return;
+		}
+
+		.method public static install([BSB)V 0 {
+			.stack 5;
+			.locals 0;
+
+				L0:	new 44;		// bai6_Crypto/Applet3_RSA
+					dup;
+					invokespecial 45;		// bai6_Crypto/Applet3_RSA.<init>()V
+					aload_0;
+					sload_1;
+					sconst_1;
+					sadd;
+					aload_0;
+					sload_1;
+					baload;
+					invokevirtual 46;		// register([BSB)V
+					return;
+		}
+
+		.method public process(Ljavacard/framework/APDU;)V 7 {
+			.stack 2;
+			.locals 1;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_0;
+					invokevirtual 47;		// selectingApplet()Z
+					ifeq L2;
+				L1:	return;
+				L2:	aload_1;
+					invokevirtual 29;		// getBuffer()[B
+					astore_2;
+				L3:	aload_1;
+					invokevirtual 30;		// setIncomingAndReceive()S
+					pop;
+					aload_2;
+					sconst_1;
+					baload;
+					stableswitch L6 0 1 L4 L5;
+				L4:	aload_0;
+					aload_1;
+					invokespecial 48;		// bai6_Crypto/Applet3_RSA.rsaSign(Ljavacard/framework/APDU;)V
+					goto L7;
+				L5:	aload_0;
+					aload_1;
+					invokespecial 49;		// bai6_Crypto/Applet3_RSA.rsaVerify(Ljavacard/framework/APDU;)V
+					goto L7;
+				L6:	sspush 27904;
+					invokestatic 38;		// javacard/framework/ISOException.throwIt(S)V
+				L7:	return;
+		}
+
+		.method private rsaSign(Ljavacard/framework/APDU;)V {
+			.stack 6;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	getfield_a_this 13;		// reference bai6_Crypto/Applet3_RSA.rsaSig
+					getfield_a_this 14;		// reference bai6_Crypto/Applet3_RSA.rsaPrivKey
+					sconst_1;
+					invokevirtual 50;		// init(Ljavacard/security/Key;B)V
+					getfield_a_this 13;		// reference bai6_Crypto/Applet3_RSA.rsaSig
+					getfield_a_this 8;		// reference bai6_Crypto/Applet3_RSA.s1
+					sconst_0;
+					getfield_a_this 8;		// reference bai6_Crypto/Applet3_RSA.s1
+					arraylength;
+					invokevirtual 51;		// update([BSS)V
+					getfield_a_this 13;		// reference bai6_Crypto/Applet3_RSA.rsaSig
+					getfield_a_this 9;		// reference bai6_Crypto/Applet3_RSA.s2
+					sconst_0;
+					getfield_a_this 9;		// reference bai6_Crypto/Applet3_RSA.s2
+					arraylength;
+					invokevirtual 51;		// update([BSS)V
+					getfield_a_this 13;		// reference bai6_Crypto/Applet3_RSA.rsaSig
+					getfield_a_this 10;		// reference bai6_Crypto/Applet3_RSA.s3
+					sconst_0;
+					getfield_a_this 10;		// reference bai6_Crypto/Applet3_RSA.s3
+					arraylength;
+					getfield_a_this 12;		// reference bai6_Crypto/Applet3_RSA.sig_buffer
+					sconst_0;
+					invokevirtual 52;		// sign([BSS[BS)S
+					pop;
+					aload_1;
+					invokevirtual 53;		// setOutgoing()S
+					pop;
+					aload_1;
+					getfield_s_this 11;		// short bai6_Crypto/Applet3_RSA.sigLen
+					invokevirtual 54;		// setOutgoingLength(S)V
+					aload_1;
+					getfield_a_this 12;		// reference bai6_Crypto/Applet3_RSA.sig_buffer
+					sconst_0;
+					getfield_s_this 11;		// short bai6_Crypto/Applet3_RSA.sigLen
+					invokevirtual 55;		// sendBytesLong([BSS)V
+					return;
+		}
+
+		.method private rsaVerify(Ljavacard/framework/APDU;)V {
+			.stack 7;
+			.locals 2;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_1;
+					invokevirtual 29;		// getBuffer()[B
+					astore_2;
+				L1:	getfield_a_this 13;		// reference bai6_Crypto/Applet3_RSA.rsaSig
+					getfield_a_this 15;		// reference bai6_Crypto/Applet3_RSA.rsaPubKey
+					sconst_2;
+					invokevirtual 50;		// init(Ljavacard/security/Key;B)V
+					getfield_a_this 13;		// reference bai6_Crypto/Applet3_RSA.rsaSig
+					getfield_a_this 8;		// reference bai6_Crypto/Applet3_RSA.s1
+					sconst_0;
+					getfield_a_this 8;		// reference bai6_Crypto/Applet3_RSA.s1
+					arraylength;
+					invokevirtual 51;		// update([BSS)V
+					getfield_a_this 13;		// reference bai6_Crypto/Applet3_RSA.rsaSig
+					getfield_a_this 9;		// reference bai6_Crypto/Applet3_RSA.s2
+					sconst_0;
+					getfield_a_this 9;		// reference bai6_Crypto/Applet3_RSA.s2
+					arraylength;
+					invokevirtual 51;		// update([BSS)V
+					getfield_a_this 13;		// reference bai6_Crypto/Applet3_RSA.rsaSig
+					getfield_a_this 10;		// reference bai6_Crypto/Applet3_RSA.s3
+					sconst_0;
+					getfield_a_this 10;		// reference bai6_Crypto/Applet3_RSA.s3
+					arraylength;
+					getfield_a_this 12;		// reference bai6_Crypto/Applet3_RSA.sig_buffer
+					sconst_0;
+					getfield_s_this 11;		// short bai6_Crypto/Applet3_RSA.sigLen
+					invokevirtual 56;		// verify([BSS[BSS)Z
+					sstore_3;
+				L2:	aload_2;
+					sconst_0;
+					sload_3;
+					ifeq L4;
+				L3:	sconst_1;
+					goto L5;
+				L4:	sconst_0;
+				L5:	bastore;
+					aload_1;
+					sconst_0;
+					sconst_1;
+					invokevirtual 36;		// setOutgoingAndSend(SS)V
+					return;
+		}
+
+	}
+
+	.class public Applet4_Cipher 3 extends 0.3 {		// extends javacard/framework/Applet
+
+		.fields {
+			private byte[] in 0;		// [B
+			private byte[] enc_buffer 1;		// [B
+			private byte[] dec_buffer 2;		// [B
+			private byte[] keyData 3;		// [B
+			private 1.20 aesKey 4;		// Ljavacard/security/AESKey;
+			private 3.1 cipher 5;		// Ljavacardx/crypto/Cipher;
+			private short keyLen 6;		// S
+			private static final byte INS_ENCRYPT = 0;		// B
+			private static final byte INS_DECRYPT = 1;		// B
+		}
+
+		.publicMethodTable 7 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method private <init>()V {
+			.stack 4;
+			.locals 1;
+
+				L0:	aload_0;
+					invokespecial 58;		// javacard/framework/Applet.<init>()V
+					aload_0;
+					bspush 16;
+					putfield_s 16;		// short bai6_Crypto/Applet4_Cipher.keyLen
+					aload_0;
+					getfield_s_this 16;		// short bai6_Crypto/Applet4_Cipher.keyLen
+					newarray 11;
+					putfield_a 17;		// reference bai6_Crypto/Applet4_Cipher.in
+					aload_0;
+					getfield_s_this 16;		// short bai6_Crypto/Applet4_Cipher.keyLen
+					newarray 11;
+					putfield_a 18;		// reference bai6_Crypto/Applet4_Cipher.enc_buffer
+					aload_0;
+					getfield_s_this 16;		// short bai6_Crypto/Applet4_Cipher.keyLen
+					newarray 11;
+					putfield_a 19;		// reference bai6_Crypto/Applet4_Cipher.dec_buffer
+					aload_0;
+					getfield_s_this 16;		// short bai6_Crypto/Applet4_Cipher.keyLen
+					newarray 11;
+					putfield_a 20;		// reference bai6_Crypto/Applet4_Cipher.keyData
+					sconst_0;
+					sstore_1;
+				L1:	goto L3;
+				L2:	getfield_a_this 20;		// reference bai6_Crypto/Applet4_Cipher.keyData
+					sload_1;
+					sload_1;
+					bastore;
+					getfield_a_this 17;		// reference bai6_Crypto/Applet4_Cipher.in
+					sload_1;
+					sload_1;
+					sconst_1;
+					sadd;
+					s2b;
+					bastore;
+					sload_1;
+					sconst_1;
+					sadd;
+					s2b;
+					sstore_1;
+				L3:	sload_1;
+					getfield_s_this 16;		// short bai6_Crypto/Applet4_Cipher.keyLen
+					s2b;
+					if_scmplt L2;
+				L4:	aload_0;
+					bspush 14;
+					sconst_0;
+					invokestatic 62;		// javacardx/crypto/Cipher.getInstance(BZ)Ljavacardx/crypto/Cipher;
+					putfield_a 21;		// reference bai6_Crypto/Applet4_Cipher.cipher
+					aload_0;
+					bspush 15;
+					bspush 8;
+					getfield_s_this 16;		// short bai6_Crypto/Applet4_Cipher.keyLen
+					smul;
+					sconst_0;
+					invokestatic 34;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
+					checkcast 0 64;		// T_CLASSORINTERFACE javacard/security/AESKey
+					putfield_a 22;		// reference bai6_Crypto/Applet4_Cipher.aesKey
+					getfield_a_this 22;		// reference bai6_Crypto/Applet4_Cipher.aesKey
+					getfield_a_this 20;		// reference bai6_Crypto/Applet4_Cipher.keyData
+					sconst_0;
+					invokeinterface 3 64 4;		// javacard/security/AESKey
+					return;
+		}
+
+		.method public static install([BSB)V 0 {
+			.stack 5;
+			.locals 0;
+
+				L0:	new 66;		// bai6_Crypto/Applet4_Cipher
+					dup;
+					invokespecial 67;		// bai6_Crypto/Applet4_Cipher.<init>()V
+					aload_0;
+					sload_1;
+					sconst_1;
+					sadd;
+					aload_0;
+					sload_1;
+					baload;
+					invokevirtual 68;		// register([BSB)V
+					return;
+		}
+
+		.method public process(Ljavacard/framework/APDU;)V 7 {
+			.stack 2;
+			.locals 1;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_0;
+					invokevirtual 69;		// selectingApplet()Z
+					ifeq L2;
+				L1:	return;
+				L2:	aload_1;
+					invokevirtual 29;		// getBuffer()[B
+					astore_2;
+				L3:	aload_1;
+					invokevirtual 30;		// setIncomingAndReceive()S
+					pop;
+					aload_2;
+					sconst_1;
+					baload;
+					stableswitch L6 0 1 L4 L5;
+				L4:	aload_0;
+					aload_1;
+					invokespecial 70;		// bai6_Crypto/Applet4_Cipher.encrypt(Ljavacard/framework/APDU;)V
+					goto L7;
+				L5:	aload_0;
+					aload_1;
+					invokespecial 71;		// bai6_Crypto/Applet4_Cipher.decrypt(Ljavacard/framework/APDU;)V
+					goto L7;
+				L6:	sspush 27904;
+					invokestatic 38;		// javacard/framework/ISOException.throwIt(S)V
+				L7:	return;
+		}
+
+		.method private encrypt(Ljavacard/framework/APDU;)V {
+			.stack 6;
+			.locals 1;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_1;
+					invokevirtual 29;		// getBuffer()[B
+					astore_2;
+				L1:	getfield_a_this 21;		// reference bai6_Crypto/Applet4_Cipher.cipher
+					getfield_a_this 22;		// reference bai6_Crypto/Applet4_Cipher.aesKey
+					sconst_2;
+					invokevirtual 72;		// init(Ljavacard/security/Key;B)V
+					getfield_a_this 21;		// reference bai6_Crypto/Applet4_Cipher.cipher
+					getfield_a_this 17;		// reference bai6_Crypto/Applet4_Cipher.in
+					sconst_0;
+					getfield_s_this 16;		// short bai6_Crypto/Applet4_Cipher.keyLen
+					getfield_a_this 18;		// reference bai6_Crypto/Applet4_Cipher.enc_buffer
+					sconst_0;
+					invokevirtual 73;		// doFinal([BSS[BS)S
+					pop;
+					getfield_a_this 18;		// reference bai6_Crypto/Applet4_Cipher.enc_buffer
+					sconst_0;
+					aload_2;
+					sconst_0;
+					getfield_s_this 16;		// short bai6_Crypto/Applet4_Cipher.keyLen
+					invokestatic 74;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					aload_1;
+					sconst_0;
+					getfield_s_this 16;		// short bai6_Crypto/Applet4_Cipher.keyLen
+					invokevirtual 36;		// setOutgoingAndSend(SS)V
+					return;
+		}
+
+		.method private decrypt(Ljavacard/framework/APDU;)V {
+			.stack 6;
+			.locals 1;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_1;
+					invokevirtual 29;		// getBuffer()[B
+					astore_2;
+				L1:	getfield_a_this 21;		// reference bai6_Crypto/Applet4_Cipher.cipher
+					getfield_a_this 22;		// reference bai6_Crypto/Applet4_Cipher.aesKey
+					sconst_1;
+					invokevirtual 72;		// init(Ljavacard/security/Key;B)V
+					getfield_a_this 21;		// reference bai6_Crypto/Applet4_Cipher.cipher
+					getfield_a_this 18;		// reference bai6_Crypto/Applet4_Cipher.enc_buffer
+					sconst_0;
+					getfield_s_this 16;		// short bai6_Crypto/Applet4_Cipher.keyLen
+					getfield_a_this 19;		// reference bai6_Crypto/Applet4_Cipher.dec_buffer
+					sconst_0;
+					invokevirtual 73;		// doFinal([BSS[BS)S
+					pop;
+					getfield_a_this 19;		// reference bai6_Crypto/Applet4_Cipher.dec_buffer
+					sconst_0;
+					aload_2;
+					sconst_0;
+					getfield_s_this 16;		// short bai6_Crypto/Applet4_Cipher.keyLen
+					invokestatic 74;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					aload_1;
+					sconst_0;
+					getfield_s_this 16;		// short bai6_Crypto/Applet4_Cipher.keyLen
+					invokevirtual 36;		// setOutgoingAndSend(SS)V
+					return;
+		}
+
+	}
+
+	.class public Applet5_Random 4 extends 0.3 {		// extends javacard/framework/Applet
+
+		.fields {
+			private byte[] seed 0;		// [B
+			private 1.14 ranData 1;		// Ljavacard/security/RandomData;
+		}
+
+		.publicMethodTable 7 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>()V 0 {
+			.stack 1;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 58;		// javacard/framework/Applet.<init>()V
+					return;
+		}
+
+		.method public static install([BSB)V 1 {
+			.stack 5;
+			.locals 0;
+
+				L0:	new 75;		// bai6_Crypto/Applet5_Random
+					dup;
+					invokespecial 76;		// bai6_Crypto/Applet5_Random.<init>()V
+					aload_0;
+					sload_1;
+					sconst_1;
+					sadd;
+					aload_0;
+					sload_1;
+					baload;
+					invokevirtual 77;		// register([BSB)V
+					return;
+		}
+
+		.method public process(Ljavacard/framework/APDU;)V 7 {
+			.stack 5;
+			.locals 2;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_0;
+					invokevirtual 78;		// selectingApplet()Z
+					ifeq L2;
+				L1:	return;
+				L2:	aload_1;
+					invokevirtual 29;		// getBuffer()[B
+					astore_2;
+				L3:	aload_1;
+					invokevirtual 30;		// setIncomingAndReceive()S
+					pop;
+					aload_2;
+					sconst_1;
+					baload;
+					stableswitch L6 0 0 L4;
+				L4:	aload_0;
+					sconst_3;
+					newarray 11;
+					dup;
+					sconst_0;
+					sconst_1;
+					bastore;
+					dup;
+					sconst_1;
+					sconst_2;
+					bastore;
+					dup;
+					sconst_2;
+					sconst_3;
+					bastore;
+					putfield_a 23;		// reference bai6_Crypto/Applet5_Random.seed
+					aload_0;
+					sconst_1;
+					invokestatic 80;		// javacard/security/RandomData.getInstance(B)Ljavacard/security/RandomData;
+					putfield_a 24;		// reference bai6_Crypto/Applet5_Random.ranData
+					getfield_a_this 24;		// reference bai6_Crypto/Applet5_Random.ranData
+					getfield_a_this 23;		// reference bai6_Crypto/Applet5_Random.seed
+					sconst_0;
+					getfield_a_this 23;		// reference bai6_Crypto/Applet5_Random.seed
+					arraylength;
+					invokevirtual 82;		// setSeed([BSS)V
+					bspush 10;
+					sstore_3;
+				L5:	getfield_a_this 24;		// reference bai6_Crypto/Applet5_Random.ranData
+					aload_2;
+					sconst_0;
+					sload_3;
+					invokevirtual 83;		// generateData([BSS)V
+					aload_1;
+					sconst_0;
+					sload_3;
+					invokevirtual 36;		// setOutgoingAndSend(SS)V
+					goto L7;
+				L6:	sspush 27904;
+					invokestatic 38;		// javacard/framework/ISOException.throwIt(S)V
+				L7:	return;
+		}
+
+	}
+
+}

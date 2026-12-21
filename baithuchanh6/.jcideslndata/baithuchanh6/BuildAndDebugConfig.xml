@@ -1,0 +1,16 @@
+<JavaCardConfiguration name="baithuchanh6">
+    <Config activeconfig="Debug">
+        <ConfigItem name="Debug" chipPack="JAVACOS">
+            <InstallConfig>
+                <PKG project_name="baithuchanh6" pkg_name="bai6_Crypto" aid="11 22 33 44 55 06" major="1" minor="0">
+                    <APPLET aid="11 22 33 44 55 06 01" authority="" instanceaid="" parameter="" privileges="" index="1001" name="Applet1" />
+                    <APPLET aid="11 22 33 44 55 06 02" authority="" instanceaid="" parameter="" privileges="" index="1002" name="Applet2" />
+                    <APPLET aid="11 22 33 44 55 06 03" authority="" instanceaid="" parameter="" privileges="" index="1003" name="Applet3_RSA" />
+                    <APPLET aid="11 22 33 44 55 06 04" authority="" instanceaid="" parameter="" privileges="" index="1004" name="Applet4_Cipher" />
+                    <APPLET aid="11 22 33 44 55 06 05" authority="" instanceaid="" parameter="" privileges="" index="1005" name="Applet5_Random" />
+                </PKG>
+            </InstallConfig>
+            <ScriptConfig before_build="" after_build="" />
+        </ConfigItem>
+    </Config>
+</JavaCardConfiguration>
