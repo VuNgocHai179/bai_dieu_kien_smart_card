@@ -34,10 +34,11 @@ public class Applet1 extends Applet implements ExtendedLength {
 
         switch (buf[ISO7816.OFFSET_INS]) {
             case INS_NHAP:
-                dataLen = apdu.getIncomingLength();
-                if (dataLen > MAX_SIZE) {
+                short lc = apdu.getIncomingLength();
+                if (lc > MAX_SIZE) {
                     ISOException.throwIt(ISO7816.SW_WRONG_LENGTH);
                 }
+                dataLen = lc;
                 short dataOffset = apdu.getOffsetCdata();
                 pointer = 0;
                 while (recvLen > 0) {
