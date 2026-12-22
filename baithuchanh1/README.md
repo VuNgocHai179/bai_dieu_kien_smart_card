@@ -72,5 +72,6 @@ Với extended APDU (`T=1`), Lc dài 3 byte dạng `00 HH LL`. Nếu `dataLen > 
 |---|---|
 | `9000` | Thành công |
 | `6700` | Sai độ dài dữ liệu |
+| `6B00` | Chia cho 0 (`Calculator`) |
 | `6D00` | INS không được hỗ trợ |
 | `6E00` | CLA không được hỗ trợ (`Calculator`) |

@@ -40,8 +40,8 @@ public class Calculator extends Applet {
         }
 
         short res = 0;
-        short tmp1 = buf[ISO7816.OFFSET_P1];
-        short tmp2 = buf[ISO7816.OFFSET_P2];
+        short tmp1 = (short) (buf[ISO7816.OFFSET_P1] & 0xFF);
+        short tmp2 = (short) (buf[ISO7816.OFFSET_P2] & 0xFF);
 
         switch (buf[ISO7816.OFFSET_INS]) {
             case INS_CONG:
@@ -54,6 +54,9 @@ public class Calculator extends Applet {
                 res = (short) (tmp1 * tmp2);
                 break;
             case INS_CHIA:
+                if (tmp2 == 0) {
+                    ISOException.throwIt(ISO7816.SW_WRONG_P1P2);
+                }
                 res = (short) (tmp1 / tmp2);
                 break;
             default:
