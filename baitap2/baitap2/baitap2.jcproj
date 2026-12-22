@@ -30,7 +30,9 @@
 <directives/>
 </JavaCompilerOption>
 <Buildpaths>
-<ClasspathEntry/>
+<ClasspathEntry>
+<CPE_CONTAINER name="java_card_kit-2_2_2" kind="K_DEFAULT_SYSTEM_JCRE"/>
+</ClasspathEntry>
 <ConvertorBinDirPath/>
 </Buildpaths>
 <ConverterInfo ConverterKid="FTSAFE" ConverterName="ft222"/>
